@@ -1,0 +1,40 @@
+// ARCADE ORCHESTRA: INSERT COIN
+// Local, single-user Strudel scene. Paste ALL of this into https://strudel.cc/.
+// Turn your device volume DOWN before Play. Stop immediately if uncomfortable.
+// Quiet fixed gains reduce digital level; they cannot guarantee safe loudness.
+// Original synthesized patterns only: no game samples, soundfonts or downloads.
+
+setcpm(100 / 4) // 100 quarter-note beats/minute; one cycle = one 4/4 bar.
+
+// BEGINNER EDIT 1 -- tick density: use 4 (default) or 8 (busier).
+const ticks = 4
+
+// BEGINNER EDIT 2 -- replace ONLY the quoted melody with either option:
+// A (default): "c5 ~ eb5 g5 ~ bb5 g5 ~"
+// B (higher ending): "c5 ~ eb5 g5 ~ bb5 c6 ~"
+const melody = "c5 ~ eb5 g5 ~ bb5 g5 ~"
+
+// BEGINNER EDIT 3 -- noise switch: use 1 (on, default) or 0 (off).
+// This mutes ONLY the noise ticks; the pulse, bass and melody keep going.
+const noiseOn = 1
+
+// Leave the quiet gains and short envelopes below unchanged initially.
+// After one edit, press Update; listen for two bars before changing again.
+stack(
+  // PULSE: four short sine tones, a low synthetic thump (not a kick sample).
+  note("c2*4").s("sine")
+    .attack(0.005).decay(0.10).sustain(0).release(0.02).gain(0.04),
+
+  // BASS: a sparse triangle-wave response between the pulse and lead.
+  note("c3 ~ c3 g2").s("triangle")
+    .attack(0.01).decay(0.13).sustain(0).release(0.03).gain(0.02),
+
+  // SIGNAL: original square-wave hook; no quotation from a game soundtrack.
+  note(melody).s("square").lpf(1800)
+    .attack(0.005).decay(0.09).sustain(0).release(0.02).gain(0.0125),
+
+  // TICKS: synthesized white-noise bursts, high-pass filtered and very brief.
+  s("white").fast(ticks).hpf(3500)
+    .attack(0.002).decay(0.025).sustain(0).release(0.01)
+    .gain(0.0075 * noiseOn)
+)
